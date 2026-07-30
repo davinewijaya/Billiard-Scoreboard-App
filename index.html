@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+
+	<meta name="viewport" content="width+device-width, initial-scale=1.0">	
+
+	<title>Pencatat Skor Billiard</title>
+
+	<style>
+		body {
+			background-color: #36594A;
+			color: white;
+			font-family: montserrat;
+			text-align: center;
+			padding-top: 30px;
+		}
+		
+		p {
+			font-size: 90px;
+			font-weight: bold;
+		}		
+
+		.input-nama {
+			background-color: transparent;
+			color: white;
+			font-family: montserrat;
+			font-size: 70px;
+			font-weight: bold;
+			text-align: center;
+			border: 2px dashed #2A9D8F
+			padding: 5px 10px;
+			margin-bottom: 10px;
+			width: 60%;
+			max-width: 300px;
+		}
+
+		.input-nama:focus {
+			outline: none;
+			border-color: #E9C46A;
+			background-color: rgba(0, 0, 0, 0.2);
+		}
+
+		button {
+			padding: 30px 35px;
+			font-size: 34px;
+			cursor: pointer;
+			border-radius: 5px;
+			border: none;
+			margin: 5px;
+		}
+
+		.btn-tambah {
+			background-color: #2A9D8F;
+			color: white;
+			font-weight: bold;
+		}
+
+		.btn-kurang {
+			background-color: #E76F51;
+			color: white;
+			font-weight: bold;
+		}
+
+		.btn-reset {
+			background-color: #ED2939;
+			color: white;
+			font-weight: bold;
+			margin-top: 25px;
+		}
+	</style>
+</head>
+<body>
+
+	<h1>🎱 Scoreboard Billiard</h1>
+
+	<input type="text" class="input-nama" value="Pemain 1" placeholder="Nama Pemain 1">
+	<p>Skor: <span id="skor1">0</span></p>
+	<button class+"btn-tambah" onclick="tambah1()">+1 Skor</button>
+	<button class+"btn-kurang" onclick="kurang1()">-1 Skor</button>	
+
+	<hr style="width: 50%; margin: 20px auto;">
+
+	<input type="text" class="input-nama" value="Pemain 2" placeholder="Nama Pemain 2">
+	<p>Skor: <span id="skor2">0</span></p>
+	<button class+"btn-tambah" onclick="tambah2()">+1 Skor</button>
+	<button class+"btn-kurang" onclick="kurang2()">-1 Skor</button>	
+
+	<br>
+
+	<button class="btn-reset" onclick="resetSkor()">🔄 Reset Semua Skor</button>
+
+	<script>
+		let angkaPemain1 = 0;
+		let angkaPemain2 = 0;
+	
+		function tambah1() {
+			angkaPemain1 = angkaPemain1 + 1;
+			document.getElementById("skor1").innerText = angkaPemain1;
+		}
+
+		function tambah2() {
+			angkaPemain2 = angkaPemain2 + 1;
+			document.getElementById("skor2").innerText = angkaPemain2;
+		}
+
+		function kurang1() {
+			if (angkaPemain1 > 0) {
+			angkaPemain1 = angkaPemain1 - 1;
+			document.getElementById("skor1").innerText = angkaPemain1;
+			}
+		}
+		
+		function kurang2() {
+			if (angkaPemain2 > 0) {
+			angkaPemain2 = angkaPemain2 - 1;
+			document.getElementById("skor2").innerText = angkaPemain2;
+			}
+		}
+
+		function resetSkor() {
+			angkaPemain1 = 0;
+			angkaPemain2 = 0;
+			document.getElementById("skor1").innerText = 0;
+			document.getElementById("skor2").innerText = 0;
+		}
+	</script>
+
+</body>
+</html>
