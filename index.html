@@ -2,9 +2,7 @@
 <html>
 <head>
 	<meta charset="UTF-8">
-
-	<meta name="viewport" content="width+device-width, initial-scale=1.0">	
-
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">	
 	<title>Pencatat Skor Billiard</title>
 
 	<style>
@@ -16,9 +14,52 @@
 			padding-top: 30px;
 		}
 		
-		p {
-			font-size: 90px;
+		h1 {
+			margin-bottom: 25px;
+			font-size: 28px;
+		}
+
+		.h2h-board {
+			background-color: #1E382B;
+			border: 2px solid #E9C46A;
+			border-radius: 12px;
+			padding: 15px;
+			max-widht: 500px;
+			margin: 0 auto 25px auto;
+			box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3):
+		}
+
+		.h2h-title {
+			font-size: 16px;
+			color: #E9C46A;
 			font-weight: bold;
+			text-transform: uppercase;
+			letter-spacing: 1px;
+			margin-bottom: 8px;
+		}
+
+		.h2h-score {
+			font-size: 24px;
+			font-weight: bold;
+		}
+
+		.container-pemain {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 20px;
+			max-width: 800px;
+			margin: 0 auto;
+		}
+		
+		.card-pemain {
+			background-color: rgba(0, 0, 0, 0.25);
+			border: 2px solid #2A9D8F;
+			border-radius: 15px;
+			padding: 20px;
+			flex: 1;
+			min-width: 260px;
+			box-sizing: border-box;
 		}		
 
 		.input-nama {
@@ -41,6 +82,20 @@
 			background-color: rgba(0, 0, 0, 0.2);
 		}
 
+		.label-skor {
+			font-size: 20px;
+			font-weight: bold;
+			margin-top: 5px;
+		}
+
+		.angka-skor {
+			font-size: 90px;
+			font-weight: bold;
+			color: #E9C46A;
+			margi: 10px 0 20px 0;
+			display: block;
+		}
+
 		button {
 			padding: 30px 35px;
 			font-size: 34px;
@@ -48,6 +103,10 @@
 			border-radius: 5px;
 			border: none;
 			margin: 5px;
+		}
+
+		button:active {
+			transform: scale(0.95);
 		}
 
 		.btn-tambah {
@@ -68,33 +127,101 @@
 			font-weight: bold;
 			margin-top: 25px;
 		}
+
+		.history-section {
+			max-width: 600px;
+			margin: 30px auto 10px auto;
+			background-color: rgba(0, 0, 0, 0.2);
+			border-radius: 10px;
+			padding: 15px;
+		}
+		
+		.history-list {
+			list-style-type: none;
+			padding: 0;
+			margin: 10px 0 0 0;
+			text-align: left;
+		}
+
+		.history-item {
+			background-color: rgba(255, 255, 255, 0,1);
+			padding: 8px 12px;
+			border-radius: 6px;
+			margin-bottom: 6px;
+			font-size: 14px;
+		}
 	</style>
 </head>
 <body>
 
 	<h1>🎱 Scoreboard Billiard</h1>
 
-	<input type="text" class="input-nama" value="Pemain 1" placeholder="Nama Pemain 1">
-	<p>Skor: <span id="skor1">0</span></p>
-	<button class+"btn-tambah" onclick="tambah1()">+1 Skor</button>
-	<button class+"btn-kurang" onclick="kurang1()">-1 Skor</button>	
+	<div class="H2H-board">
+		<div class="H2H-title">⚔️ Leaderboard Head to Head ⚔️</div>
+		<div id="H2H-list"></div>
+	</div>
 
-	<hr style="width: 50%; margin: 20px auto;">
+	<div class="container-pemain">
+	
+		<div class="card-pemain">
+			<input type="text" id="input1" class="input-nama" value="Pemain 1" oninput="updateNama()">
+			<div class="label-skor">Skor Game Ini</div>
+			<span class="angka-skor" id="skor1">0</span>
+			<button class="btn-tambah" onclick="tambah1()">+1 Skor</button>
+			<button class="btn-kurang" onclick="kurang1()">-1 Skor</button>	
 
-	<input type="text" class="input-nama" value="Pemain 2" placeholder="Nama Pemain 2">
-	<p>Skor: <span id="skor2">0</span></p>
-	<button class+"btn-tambah" onclick="tambah2()">+1 Skor</button>
-	<button class+"btn-kurang" onclick="kurang2()">-1 Skor</button>	
+		</div>
+		<div class="card-pemain">
+			<input type="text" id="input2" class="input-nama" value="Pemain 2" oninput="updateNama()">
+			<div class="label-skor">Skor Game Ini</div>
+			<span class="angka-skor" id="skor2">0</span>
+			<button class="btn-tambah" onclick="tambah2()">+1 Skor</button>
+			<button class="btn-kurang" onclick="kurang2()">-1 Skor</button>	
+		</div>
+
+	</div>
 
 	<br>
+	<div style="margin-bottom: 12px; text-align: center;">
+		<label syle="cursor: pointer; font-size: 14px; color: #fff;">
+			<input type="checkbox" id="catat-H2H" checked>
+			⚔️ Simpan Pertandingan Ini ke Leaderboard H2H
+		</label>
+	</div>
 
-	<button class="btn-reset" onclick="resetSkor()">🔄 Reset Semua Skor</button>
+	<button class="btn-win" onclick="selesaikanGame()">🏆 Selesaikan Game Ini</button>
+	<br>
+	<div style="display: flex; gap: 10px; margin-top: 20px;">
+		<button class="btn-reset" onclick="resetSkorSaja()" style="flex: 1; background-color: #F39C12;">🔄 Reset Skor & Riwayat
+		</button>
+
+		<button class="btn-reset" onclick="resetSemuaTotal()" style="flex: 1; background-color: #E74C3C;">
+		⚠️ Reset Total (+ H2H)
+		</button>
+	</div>
+
+	<div class="history-section">
+		<h3 style="margin:0; font-size:16px;">📜 Riwayat Match Hari Ini</h3>
+		<ul class="history-list" id="history-container">
+			<li class="history-item" id="pesan-kosong" style="text-align:center; color:#ccc;">Belum ada game yang diselesaikan.</li>
+		</ul>
+	</div>
 
 	<script>
+
 		let angkaPemain1 = 0;
 		let angkaPemain2 = 0;
+		let dataH2H = JSON.parse(localStorage.getItem("billiardH2H")) || {};
+
+		window.onload = function() {
+			tampilkanH2H();
+		};
+
+		let win1 = 0;
+		let win2 = 0;
+		let gameKe = 1;
 	
-		function tambah1() {
+		function tambah1() { 
 			angkaPemain1 = angkaPemain1 + 1;
 			document.getElementById("skor1").innerText = angkaPemain1;
 		}
@@ -106,24 +233,148 @@
 
 		function kurang1() {
 			if (angkaPemain1 > 0) {
-			angkaPemain1 = angkaPemain1 - 1;
-			document.getElementById("skor1").innerText = angkaPemain1;
-			}
-		}
-		
-		function kurang2() {
-			if (angkaPemain2 > 0) {
-			angkaPemain2 = angkaPemain2 - 1;
-			document.getElementById("skor2").innerText = angkaPemain2;
+				angkaPemain1--;
+				document.getElementById("skor1").innerText = angkaPemain1;
 			}
 		}
 
-		function resetSkor() {
+		function kurang2() {
+			if (angkaPemain2 > 0) {
+				angkaPemain2--;
+				document.getElementById("skor2").innerText = angkaPemain2;
+			}	
+		}
+		
+		function updateNama() {
+			let p1 = document.getElementById("input1").value || "Pemain 1";
+			let p2 = document.getElementById("input2").value || "Pemain 2";
+
+			document.getElementById("nama-p1-H2H").innerText = p1;
+			document.getElementById("nama-p2-H2H").innerText = p2;
+
+			win1 = 0;
+			win2 = 0;
+			document.getElementById("win1").innerText = 0;
+			document.getElementById("win2").innerText = 0;
+		}
+
+		function tampilkanH2H() {
+    			let container = document.getElementById("H2H-list");
+    			container.innerHTML = ""; 
+
+   			if (!dataH2H || Object.keys(dataH2H).length === 0) {
+        			container.innerHTML = "<p style='color:#aaa; font-size:13px; text-align:center;'>Belum ada rekam H2H antar pemain.</p>";
+        			return;
+    		}
+
+    			let htmlTabel = "<table style='width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; color: white;'>";
+    			htmlTabel += "<thead><tr style='background-color: rgba(255,255,255,0.1); border-bottom: 2px solid rgba(255,255,255,0.2);'>";
+   			htmlTabel += "<th style='padding: 8px; text-align: right;'>Pemain 1</th>";
+    			htmlTabel += "<th style='padding: 8px; text-align: center; width: 80px;'>H2H</th>";
+    			htmlTabel += "<th style='padding: 8px; text-align: left;'>Pemain 2</th>";
+    			htmlTabel += "</tr></thead><tbody>";
+
+    			for (let pasangan in dataH2H) {
+        			let match = dataH2H[pasangan];
+        		htmlTabel += "<tr style='border-bottom: 1px solid rgba(255,255,255,0.08);'>";
+        			htmlTabel += "<td style='padding: 8px; text-align: right;'><b>" + match.p1 + "</b></td>";
+        			htmlTabel += "<td style='padding: 8px; text-align: center;'><span style='background: #27ae60; padding: 3px 8px; border-radius: 4px; font-weight: bold; color: white;'>" + match.win1 + " - " + match.win2 + "</span></td>";
+        			htmlTabel += "<td style='padding: 8px; text-align: left;'><b>" + match.p2 + "</b></td>";
+        			htmlTabel += "</tr>";
+    			}
+
+    			htmlTabel += "</tbody></table>";
+
+   			container.innerHTML = htmlTabel;
+		}
+
+		function selesaikanGame() {
+			let p1 = document.getElementById("input1").value || "Pemain 1";
+			let p2 = document.getElementById("input2").value || "Pemain 2";
+
+			if (angkaPemain1 === 0 && angkaPemain2 === 0) {
+				alert("Skor masih 0 - 0, belum ada yang menang!");
+				return;
+			}
+
+			let perluCatatH2H = document.getElementById("catat-H2H").checked;
+
+			if (perluCatatH2H) {
+				let kunciPasangan = p1 + " vs " + p2;
+				
+				if (!dataH2H[kunciPasangan]) {
+					dataH2H[kunciPasangan] = { p1: p1, p2: p2, win1: 0, win2: 0 };
+				}
+
+				if (angkaPemain1 > angkaPemain2) {
+					dataH2H[kunciPasangan].win1 += 1;
+				} else if (angkaPemain2 > angkaPemain1) {
+					dataH2H[kunciPasangan].win2 += 1;
+				}
+				
+				localStorage.setItem("billiardH2H", JSON.stringify(dataH2H));
+				tampilkanH2H();
+			}
+
+			letstatusPemenang = "";
+			if (angkaPemain1 > angkaPemain2) {
+				statusPemenang = "🏆" + p1 + " Menang!";
+			} else if (angkaPemain2 > angkaPemain1) {
+				statusPemenang = "🏆" + p2 + " Menang!";
+			} else {
+				statusPemenang = "Seri!";
+			}
+
+			let pesanKosong = document.getElementById("pesan-kosong");
+			if (pesanKosong) {
+				pesanKosong.remove();
+			}
+
+			let historyList = document.getElementById("history-container");
+			let li = document.createElement("li");
+			li.className = "history-item";
+			li.innerHTML = "<b>Game #" + gameKe + ":<b> " + p1 + " (" + angkaPemain1 + ") vs " + p2 + " (" + angkaPemain2 + ") ➔ " + statusPemenang;
+			
+			historyList.insertBefore(li, historyList.firstChild);
+			gameKe++;
+
 			angkaPemain1 = 0;
 			angkaPemain2 = 0;
 			document.getElementById("skor1").innerText = 0;
 			document.getElementById("skor2").innerText = 0;
 		}
+
+		function resetSkorSaja() {
+			if (confirm("Reset skor aktif dan riwayat game? (Data Leaderboard H2H kamu akan TETAP AMAN tersimpan)")) {
+				angkaPemain1 = 0;
+				angkaPemain2 = 0;
+				gameKe = 1;
+
+				let historyContainer = document.getElementById("history-container");
+				if (historyContainer) {
+					historyContainer.innerHTML = '<li id="pesan-kosong">Belum ada riwayat pertandingan.</li>';
+				}
+			}
+		}
+		
+		function resetSemuaTotal() {
+			if(confirm("Yakin mau hapus total? Data Leaderboard H2H juga akan terhapus permanen!")) {
+			dataH2H = {};
+			localStorage.removeItem("billiardH2H");
+			tampilkanH2H();
+
+			angkaPemain1 = 0;
+			angkaPemain2 = 0;
+			document.getElementById("skor1").innerText = 0;
+			document.getElementById("skor2").innerText = 0;
+
+				let historyContainer = document.getElementById("history-container");
+				if (historyContainer) {
+					historyContainer.innerHTML = '<li id="pesan-kosong">Belum ada riwayat pertandingan.</li>';
+				}
+			}
+		}
+
 	</script>
 
 </body>
